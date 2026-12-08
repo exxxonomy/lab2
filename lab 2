@@ -1,0 +1,79 @@
+###Лабораторная работа №2
+1. Исходные данные
+const grades = [
+  { name: "Макар", score: 85 },
+  { name: "Денис", score: 92 },
+  { name: "Анна", score: 78 },
+  { name: "Даша", score: 88 },
+  { name: "Студент_X", score: 45 }
+];
+2. Реализация функций (main.js)
+function calculateAverage(data) {
+  if (data.length === 0) return 0;
+
+  const total = data.reduce((sum, student) => sum + student.score, 0);
+  return total / data.length;
+}
+
+function findTopStudent(data) {
+  if (data.length === 0) return null;
+
+  const topStudent = data.reduce((best, student) =>
+    student.score > best.score ? student : best
+  );
+
+  return topStudent.name;
+}
+
+function filterFailed(data, passScore) {
+  return data
+    .filter(student => student.score < passScore)
+    .map(student => student.name);
+}
+
+function addLetterGrade(data) {
+  return data.map(student => ({
+    ...student,
+    letter:
+      student.score >= 90 ? "A" :
+      student.score >= 75 ? "B" : "C"
+  }));
+}
+
+const grades = [
+  { name: "Макар", score: 85 },
+  { name: "Денис", score: 92 },
+  { name: "Анна", score: 78 },
+  { name: "Даша", score: 88 },
+  { name: "Студент_X", score: 45 }
+];
+
+console.log("Средний балл группы:", calculateAverage(grades));
+console.log("Лучший студент:", findTopStudent(grades));
+console.log("Список должников:", filterFailed(grades, 60));
+console.log("Оценки с буквенными категориями:", addLetterGrade(grades));
+
+3. Результат выполнения
+Средний балл группы: 77.6
+Лучший студент: Денис
+Список должников: ["Студент_X"]
+Оценки с буквенными категориями:
+[
+  { name: "Макар", score: 85, letter: "B" },
+  { name: "Денис", score: 92, letter: "A" },
+  { name: "Анна", score: 78, letter: "B" },
+  { name: "Даша", score: 88, letter: "B" },
+  { name: "Студент_X", score: 45, letter: "C" }
+]
+4. Команды Git
+git clone <ссылка-на-репозиторий>
+cd <папка-репозитория>
+git checkout develop
+git pull origin develop
+git checkout -b feature/имя_студента
+
+git add main.js
+git commit -m "Добавлена функция анализа успеваемости"
+git push -u origin feature/имя_студента
+
+
